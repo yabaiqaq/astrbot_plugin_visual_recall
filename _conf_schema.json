@@ -5,17 +5,17 @@
     "default": true
   },
   "inject_index": {
-    "description": "是否在每轮对话开始时把图片索引注入上下文。关掉后模型不知道有图可看，基本不会再主动召回",
+    "description": "是否在对话开始时注入一行「本会话有历史图片」的提示。提示里不含图片清单与配文，只告诉模型可以按需召回；关掉后模型基本不会再主动召回",
     "type": "bool",
     "default": true
   },
-  "index_entries": {
-    "description": "注入上下文的索引里最多列出几张图片（1-30）",
+  "list_limit": {
+    "description": "工具返回文本候选时最多列几条（1-8）。候选只是文字，不加载图片；确认相关后模型才会用 seq 取图",
     "type": "int",
-    "default": 8
+    "default": 5
   },
   "max_images_per_call": {
-    "description": "单次召回最多返回几张图（1-6）",
+    "description": "单次真正加载图片的上限（1-3）。只在模型指定 seq/seqs 后生效，调小可控制视觉 token 消耗",
     "type": "int",
     "default": 3
   },
@@ -30,12 +30,12 @@
     "default": true
   },
   "gif_frame_count": {
-    "description": "GIF 抽帧时的默认帧数（1-16）。原始帧数少于该值就全取，多于该值按等间隔采样、首尾都保留。可在 recall_gif_frames 工具调用时临时覆盖。",
+    "description": "GIF 抽帧时的默认帧数（1-16）。原始帧数少于该值就全取，多于该值按等间隔采样、首尾都保留。模型也可在 recall_image 调用时用 frame_count 临时覆盖。",
     "type": "int",
     "default": 8
   },
   "gif_max_edge": {
-    "description": "GIF 接触印片中每一帧的最大边长，等比缩放。预览图整体尺寸约等于 cols×max_edge。需要 Pillow。",
+    "description": "GIF 接触印片中每一帧的最大边长，等比缩放。预览图整体尺寸约等于列数×max_edge。需要 Pillow。",
     "type": "int",
     "default": 640
   },

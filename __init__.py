@@ -4,4 +4,4 @@
 （from .storage / from .tools）使用。
 """
 
-__version__ = "1.1.0"
+__version__ = "3.0.0"

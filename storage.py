@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 import sqlite3
 import time
 from contextlib import contextmanager
@@ -68,7 +69,7 @@ class ImageRecord:
 
     @property
     def short_caption(self) -> str:
-        cap = (self.caption or "").strip()
+        cap = sanitize_caption(self.caption)
         if not cap:
             return "（无文字说明）"
         return cap if len(cap) <= 40 else cap[:40] + "…"
@@ -77,6 +78,25 @@ class ImageRecord:
 def guess_mime(path: str | Path) -> str:
     """按文件后缀猜 MIME 类型，猜不出按 jpeg 处理。"""
     return _MIME_BY_SUFFIX.get(Path(path).suffix.lower(), "image/jpeg")
+
+
+# 消息链转成纯文本后，图片通常只剩下这类占位符；它们不是有效配文，
+# 留在索引里只会让模型看到一屏「[图片]」，反而干扰判断。
+_PLACEHOLDER_RE = re.compile(
+    r"\[(?:图片|动画表情|表情|视频|文件|image|photo|sticker)\]", re.IGNORECASE
+)
+_CAPTION_MAX = 120
+
+
+def sanitize_caption(text: str) -> str:
+    """清洗图片配文：去占位符、换行和控制字符，压缩空白并限长。
+
+    配文来自用户消息，既会影响索引可读性，也可能被塞进提示词；
+    统一在入库和展示两个环节调用，避免换行伪造索引行。
+    """
+    value = _PLACEHOLDER_RE.sub(" ", text or "")
+    value = " ".join(value.split())
+    return value[:_CAPTION_MAX]
 
 
 class ImageStore:
