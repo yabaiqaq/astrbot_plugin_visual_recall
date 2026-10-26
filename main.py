@@ -22,7 +22,7 @@ import shutil
 import time
 from pathlib import Path
 
-from astrbot import logger  # noqa: E402
+from astrbot.api import logger  # noqa: E402
 from astrbot.api.event import AstrMessageEvent, filter  # noqa: E402
 from astrbot.api.star import Context, Star, StarTools, register  # noqa: E402
 from astrbot.core.agent.message import Message, TextPart  # noqa: E402
@@ -66,7 +66,7 @@ def _contains_memory_marker(content) -> bool:
     "visual_recall",
     "yabaiqaq",
     "让 Agent 根据语境按需回看会话中的历史图片",
-    "3.0.0",
+    "3.0.1",
 )
 class VisualRecallPlugin(Star):
     def __init__(self, context: Context, config=None) -> None:
