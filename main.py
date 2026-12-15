@@ -136,7 +136,7 @@ def _contains_memory_marker(content) -> bool:
 @register(
     "visual_recall",
     "yabaiqaq",
-    "让 Agent 根据语境按需回看会话中的历史图片",
+    "让机器人按需回看历史图片与动图（支持 GIF 自动抽帧拼图）",
     "3.1.0",
 )
 class VisualRecallPlugin(Star):

@@ -1,8 +1,9 @@
 name: astrbot_plugin_visual_recall
 display_name: Visual Recall - 视觉回溯
-short_desc: 根据语境按需回看会话中出现过的历史图片，无需引用图片，也不用在消息中附带图片，也不需要开启图片上下文。
+short_desc: 让机器人按需回看历史图片与动图：不重发、不引用、省 Token，GIF/动图自动抽帧拼图让 AI 看清全过程。
 desc: |
-  根据语境按需回看会话中出现过的历史图片，无需引用图片，也不用在消息中附带图片，也不需要开启图片上下文。
+  让机器人根据聊天语境按需回看此前发过的图片和动图，无需重发图片、无需引用回复，也不用常开高消耗的图片上下文。
+  支持先看候选再按需读图，大幅节省视觉 Token；内置动图（GIF / 动态 WebP / APNG）自动抽帧拼图，解决多数 AI 只能看动图第一帧的痛点。
 author: yabaiqaq
 repo: https://github.com/yabaiqaq/astrbot_plugin_visual_recall
 version: 3.1.0
@@ -11,4 +12,5 @@ tags:
   - vision
   - multimodal
   - memory
+  - gif
   - tool
