@@ -25,7 +25,7 @@
     "default": 1280
   },
   "gif_as_contact_sheet": {
-    "description": "识别到 GIF 后是否自动抽帧拼成静态预览图（contact sheet）。多数模型看真 GIF 只会渲染第 1 帧，开启后变成多帧预览图，模型能看清整个动画过程。需要 Pillow。",
+    "description": "识别到动图（GIF / 动态 WebP / APNG）后是否自动抽帧拼成静态预览图（contact sheet）。多数模型看原动图只会渲染第 1 帧，开启后变成多帧预览图，每格标注真实原始帧号。需要 Pillow。",
     "type": "bool",
     "default": true
   },
